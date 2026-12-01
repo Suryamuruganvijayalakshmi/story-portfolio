@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050506;
+  --bg-charcoal: #0b0b0d;
+  --ink-primary: #f2ede4;
+  --ink-secondary: #928d84;
+  --ink-dim: rgba(242, 237, 228, 0.44);
+  --accent-amber: #d4a96a;
+  --hairline: rgba(242, 237, 228, 0.14);
+  --story-progress: 0;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+  /* Gentle fluid scaling on 1440p & 4K monitors while keeping mobile/laptop crisp */
+  font-size: clamp(15px, 0.25vw + 13px, 20px);
+  /* Gentle fluid scaling on 1440p & 4K monitors while keeping mobile/laptop crisp */
+  font-size: clamp(15px, 0.25vw + 13px, 20px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  touch-action: pan-y;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+.font-mono-cue {
+  font-family: var(--font-mono);
+}
+
+/* 4K-friendly stage container that expands gracefully on ultrawide/4K screens */
+.cinema-container {
+  width: 100%;
+  max-width: min(92rem, 88vw);
+  margin-inline: auto;
+}
+
+/* Crisp media rendering on 4K / Retina displays */
+.media-4k {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Lightweight GPU-cached 35mm organic film grain (small 140px tile avoids 4K SVG filter stalls) */
+.cinema-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.025;
+  contain: strict;
+  transform: translateZ(0);
+  background-size: 140px 140px;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Smooth chapter-to-chapter edge feathering */
+.chapter-seam {
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
+}
+
+/* Minimal editorial underline reveal */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0.45;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050506;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 237, 228, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 169, 106, 0.55);
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .cinema-grain {
+    display: none;
+  }
+}
